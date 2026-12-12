@@ -17,6 +17,8 @@ def dict_freq_numbers(list_image_cat,Alphabet):
         nbr_chr += list_image_cat.count(letter)   
     for letter in Alphabet:    
         dicoAlphabet[letter] = float( list_image_cat.count(letter) )/nbr_chr
+
+    #dicoalphabet contains probabilities as {letter:probability}
     return  [dicoAlphabet,nbr_chr]
 
 
@@ -119,5 +121,5 @@ def computeEntropy(probabilities) :
     sum = 0
     for i in probabilities :
         if probabilities[i] != 0 :
-            sum +=  - probabilities[i]*np.log2(probabilities[i])/np.log(2.0)
+            sum +=  - probabilities[i]*np.log2(probabilities[i])
     return sum 

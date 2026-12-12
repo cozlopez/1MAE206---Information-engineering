@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>JPEG-L explained</title>
+  <style>
+
+html {
+color: #1a1a1a;
+color: light-dark(#1a1a1a, #fdfdfd);
+background-color: #fdfdfd;
+background-color: light-dark(#fdfdfd, #1a1a1a);
+color-scheme: light dark;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+p {
+margin: 1em 0;
+}
+a, a:visited {
+color: inherit;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid;
+border-color: #e6e6e6;
+border-color: light-dark(#e6e6e6, #4c4c4c);
+color: #606060;
+color: light-dark(#606060, #b6b6b6);
+}
+code {
+white-space: pre-wrap;
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+border: none;
+border-top: 1px solid currentColor;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid currentColor;
+border-bottom: 1px solid currentColor;
+}
+th {
+border-top: 1px solid currentColor;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+</head>
+<body>
+<h1 id="jpeg-l-explained-how-the-code-works-and-why">JPEG-L explained:
+how the code works and why</h1>
+<p>This document explains the code in this repository so that someone
+who has not seen the project can follow it. It covers the assignment,
+the files, the theory behind each step, a line-by-line walkthrough of
+<code>huffman_code</code> and <code>jpeg_l</code>, the bugs we found,
+the results, and answers to the questions that came up along the
+way.</p>
+<hr />
+<h2 id="the-assignment-in-one-paragraph">1. The assignment in one
+paragraph</h2>
+<p>We are compressing a photo taken on Mars (the InSight lander). A
+simplified, lightweight JPEG called <strong>JPEG-L</strong> is the
+compression scheme. The ISAE logo, which is a tiny drawing on a tether
+in the photo, must still be <strong>visible</strong> after compression.
+The tasks are:</p>
+<ol type="1">
+<li>Implement the <strong>Huffman entropy code</strong> for both kinds
+of JPEG data (DC and AC components) and assess how good it is.</li>
+<li>Find the <strong>best quantization factor Q</strong>, meaning the
+strongest compression where the logo is still visible.</li>
+<li>Compute the <strong>compression ratio</strong> of JPEG-L.</li>
+<li>Present it (slides, not covered here).</li>
+</ol>
+<hr />
+<h2 id="what-each-file-does">2. What each file does</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>JPEG-L.py</code></td>
+<td>Main script. Contains <code>huffman_code</code>,
+<code>jpeg_l(Q)</code> and a Q sweep that runs when you execute the
+file.</td>
+</tr>
+<tr>
+<td><code>jpeg_functions.py</code></td>
+<td>JPEG building blocks: DCT, inverse DCT, zigzag, quantization matrix,
+category/amplitude, RLE. Provided by the course, not modified.</td>
+</tr>
+<tr>
+<td><code>huffman_functions.py</code></td>
+<td>Huffman toolbox: probabilities, tree, codebook, compress,
+decompress, entropy. Provided by the course. One fix:
+<code>computeEntropy</code>.</td>
+</tr>
+<tr>
+<td><code>ISAE_Logo_SEIS_Ground_2.PNG</code></td>
+<td>The 1024×1024 Mars photo. The logo is on the tether in the lower
+middle.</td>
+</tr>
+<tr>
+<td><code>q_sweep.png</code>, <code>rate_distortion.png</code>,
+<code>ratio_vs_Q.png</code>, <code>logo_zoom.png</code></td>
+<td>Figures produced by the script (and a zoom used to judge the
+logo).</td>
+</tr>
+<tr>
+<td><code>diagrams/jpegl_pipeline.svg</code>,
+<code>diagrams/code_map.svg</code></td>
+<td>The two diagrams used in this document.</td>
+</tr>
+<tr>
+<td><code>pyproject.toml</code>, <code>uv.lock</code></td>
+<td>Dependency list (numpy, matplotlib, pillow) for the <code>uv</code>
+project.</td>
+</tr>
+</tbody>
+</table>
+<p>To run it: <code>uv sync</code>, then
+<code>uv run python JPEG-L.py</code>. It takes about 30 seconds for the
+whole sweep.</p>
+<hr />
+<h2 id="the-big-picture">3. The big picture</h2>
+<figure>
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDY3MCIgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjcwIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiI+CjxkZWZzPjxtYXJrZXIgaWQ9ImEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDEgTDksNSBMMCw5IiBmaWxsPSJub25lIiBzdHJva2U9IiM5YTlhOTMiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9tYXJrZXI+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2NzAiIGZpbGw9IiNmZmZmZmYiLz4KPHRleHQgeD0iNDAiIHk9IjQyIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMjIyMjIyIj5KUEVHLUw6IG9uZSBsb3NzeSBzdGVwLCBldmVyeXRoaW5nIGVsc2UgaXMgbG9zc2xlc3M8L3RleHQ+Cjx0ZXh0IHg9IjQwIiB5PSI3OCIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiM2YjZiNjYiIGZvbnQtd2VpZ2h0PSI0MDAiPkVuY29kZXIsIHJ1biBzZXBhcmF0ZWx5IG9uIHRoZSBZLCBDYiBhbmQgQ3IgcGxhbmVzPC90ZXh0Pgo8dGV4dCB4PSI4NDAiIHk9Ijc0IiBmb250LXNpemU9IjEyLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMzYjcyZDkiIGZvbnQtd2VpZ2h0PSI2MDAiPnRoZSBvbmx5IGxvc3N5IHN0ZXA8L3RleHQ+CjxyZWN0IHg9IjQwIiB5PSI5MCIgd2lkdGg9IjE5MCIgaGVpZ2h0PSI3NiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNjZmNmYzgiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9IjEzNS4wIiB5PSIxMjQuNSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzIyMjIyMiI+SW1hZ2U8L3RleHQ+Cjx0ZXh0IHg9IjEzNS4wIiB5PSIxNDMuNSIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNmI2YjY2Ij5SR0IgY3JvcCwgODDDlzgwPC90ZXh0Pgo8cmVjdCB4PSIyNzUiIHk9IjkwIiB3aWR0aD0iMTkwIiBoZWlnaHQ9Ijc2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2NmY2ZjOCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iMzcwLjAiIHk9IjEyNC41IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMjIyMjIyIj5Db2xvdXIgY29udmVyc2lvbjwvdGV4dD4KPHRleHQgeD0iMzcwLjAiIHk9IjE0My41IiBmb250LXNpemU9IjEyLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM2YjZiNjYiPlJHQiDihpIgWSwgQ2IsIENyPC90ZXh0Pgo8cmVjdCB4PSI1MTAiIHk9IjkwIiB3aWR0aD0iMTkwIiBoZWlnaHQ9Ijc2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2NmY2ZjOCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iNjA1LjAiIHk9IjExNi4wIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMjIyMjIyIj5EQ1Q8L3RleHQ+Cjx0ZXh0IHg9IjYwNS4wIiB5PSIxMzUuMCIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNmI2YjY2Ij5lYWNoIDjDlzggYmxvY2sg4oaSPC90ZXh0Pgo8dGV4dCB4PSI2MDUuMCIgeT0iMTUyLjAiIGZvbnQtc2l6ZT0iMTIuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzZiNmI2NiI+NjQgZnJlcXVlbmNpZXM8L3RleHQ+CjxyZWN0IHg9Ijc0NSIgeT0iOTAiIHdpZHRoPSIxOTAiIGhlaWdodD0iNzYiIHJ4PSIxMiIgZmlsbD0iI2U4ZWZmYSIgc3Ryb2tlPSIjM2I3MmQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iODQwLjAiIHk9IjEyNC41IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMjIyMjIyIj5RdWFudGl6YXRpb248L3RleHQ+Cjx0ZXh0IHg9Ijg0MC4wIiB5PSIxNDMuNSIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNmI2YjY2Ij7DtyBRIG1hdHJpeCwgcm91bmQ8L3RleHQ+CjxyZWN0IHg9Ijk4MCIgeT0iOTAiIHdpZHRoPSIxODAiIGhlaWdodD0iNzYiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjY2ZjZmM4IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSIxMDcwLjAiIHk9IjEyNC41IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMjIyMjIyIj5aaWd6YWc8L3RleHQ+Cjx0ZXh0IHg9IjEwNzAuMCIgeT0iMTQzLjUiIGZvbnQtc2l6ZT0iMTIuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzZiNmI2NiI+c3BsaXQgREMgLyBBQzwvdGV4dD4KPHBhdGggZD0iTTIzMCwxMjguMCBMMjc1LDEyOC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YTlhOTMiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik00NjUsMTI4LjAgTDUxMCwxMjguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWE5YTkzIiBzdHJva2Utd2lkdGg9IjEuNSIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8cGF0aCBkPSJNNzAwLDEyOC4wIEw3NDUsMTI4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlhOWE5MyIgc3Ryb2tlLXdpZHRoPSIxLjUiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHBhdGggZD0iTTkzNSwxMjguMCBMOTgwLDEyOC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YTlhOTMiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik0xMDcwLDE2NiBMMTA3MCwyMDAgTDIyLDIwMCBMMjIsMzkwIEw0MCwzOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlhOWE5MyIgc3Ryb2tlLXdpZHRoPSIxLjUiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHBhdGggZD0iTTIyLDI3MCBMNDAsMjcwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YTlhOTMiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+Cjx0ZXh0IHg9IjQwIiB5PSIyMzIiIGZvbnQtc2l6ZT0iMTIuNSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjNmI2YjY2IiBmb250LXdlaWdodD0iNDAwIj5EQyBwYXRoOiAxIHZhbHVlIHBlciBibG9jazwvdGV4dD4KPHRleHQgeD0iNDAiIHk9IjM1MiIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiM2YjZiNjYiIGZvbnQtd2VpZ2h0PSI0MDAiPkFDIHBhdGg6IDYzIHZhbHVlcyBwZXIgYmxvY2s8L3RleHQ+CjxyZWN0IHg9IjQwIiB5PSIyMzUiIHdpZHRoPSIyMTAiIGhlaWdodD0iNzAiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjY2ZjZmM4IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSIxNDUuMCIgeT0iMjU4LjAiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMyMjIyMjIiPkRQQ008L3RleHQ+Cjx0ZXh0IHg9IjE0NS4wIiB5PSIyNzcuMCIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNmI2YjY2Ij5kaWZmZXJlbmNlIHdpdGg8L3RleHQ+Cjx0ZXh0IHg9IjE0NS4wIiB5PSIyOTQuMCIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNmI2YjY2Ij5wcmV2aW91cyBibG9jazwvdGV4dD4KPHJlY3QgeD0iMjg1IiB5PSIyMzUiIHdpZHRoPSIyMTAiIGhlaWdodD0iNzAiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjY2ZjZmM4IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSIzOTAuMCIgeT0iMjY2LjUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMyMjIyMjIiPkNhdGVnb3J5ICsgYW1wbGl0dWRlPC90ZXh0Pgo8dGV4dCB4PSIzOTAuMCIgeT0iMjg1LjUiIGZvbnQtc2l6ZT0iMTIuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzZiNmI2NiI+Yml0cyBuZWVkZWQgKyB3aGljaCBvbmU8L3RleHQ+CjxyZWN0IHg9IjUzMCIgeT0iMjM1IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjcwIiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2NmY2ZjOCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iNjM1LjAiIHk9IjI2Ni41IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMjIyMjIyIj5IdWZmbWFuICgxLUQpPC90ZXh0Pgo8dGV4dCB4PSI2MzUuMCIgeT0iMjg1LjUiIGZvbnQtc2l6ZT0iMTIuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzZiNmI2NiI+Y29kZXMgdGhlIGNhdGVnb3JpZXM8L3RleHQ+CjxwYXRoIGQ9Ik0yNTAsMjcwIEwyODUsMjcwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YTlhOTMiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik00OTUsMjcwIEw1MzAsMjcwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YTlhOTMiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik03NDAsMjcwIEw3OTAsMjcwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YTlhOTMiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxyZWN0IHg9IjQwIiB5PSIzNTUiIHdpZHRoPSIyMTAiIGhlaWdodD0iNzAiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjY2ZjZmM4IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSIxNDUuMCIgeT0iMzg2LjUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMyMjIyMjIiPlJ1bi1sZW5ndGggY29kaW5nPC90ZXh0Pgo8dGV4dCB4PSIxNDUuMCIgeT0iNDA1LjUiIGZvbnQtc2l6ZT0iMTIuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzZiNmI2NiI+KHplcm9zIGJlZm9yZSwgdmFsdWUpPC90ZXh0Pgo8cmVjdCB4PSIyODUiIHk9IjM1NSIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI3MCIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNjZmNmYzgiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9IjM5MC4wIiB5PSIzODYuNSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzIyMjIyMiI+Q2F0ZWdvcnkgKyBhbXBsaXR1ZGU8L3RleHQ+Cjx0ZXh0IHg9IjM5MC4wIiB5PSI0MDUuNSIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNmI2YjY2Ij5iaXRzIG5lZWRlZCArIHdoaWNoIG9uZTwvdGV4dD4KPHJlY3QgeD0iNTMwIiB5PSIzNTUiIHdpZHRoPSIyMTAiIGhlaWdodD0iNzAiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjY2ZjZmM4IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSI2MzUuMCIgeT0iMzg2LjUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMyMjIyMjIiPkh1ZmZtYW4gKDItRCk8L3RleHQ+Cjx0ZXh0IHg9IjYzNS4wIiB5PSI0MDUuNSIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNmI2YjY2Ij5jb2RlcyAocnVuLCBjYXRlZ29yeSk8L3RleHQ+CjxwYXRoIGQ9Ik0yNTAsMzkwIEwyODUsMzkwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YTlhOTMiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik00OTUsMzkwIEw1MzAsMzkwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YTlhOTMiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik03NDAsMzkwIEw3OTAsMzkwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YTlhOTMiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxyZWN0IHg9Ijc5MCIgeT0iMjM1IiB3aWR0aD0iMTkwIiBoZWlnaHQ9IjE5MCIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNjZmNmYzgiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9Ijg4NS4wIiB5PSIzMDkuNSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzIyMjIyMiI+Qml0c3RyZWFtPC90ZXh0Pgo8dGV4dCB4PSI4ODUuMCIgeT0iMzI4LjUiIGZvbnQtc2l6ZT0iMTIuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzZiNmI2NiI+SHVmZm1hbiBiaXRzPC90ZXh0Pgo8dGV4dCB4PSI4ODUuMCIgeT0iMzQ1LjUiIGZvbnQtc2l6ZT0iMTIuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzZiNmI2NiI+KyBhbXBsaXR1ZGUgYml0cyAocmF3KTwvdGV4dD4KPHRleHQgeD0iODg1LjAiIHk9IjM2Mi41IiBmb250LXNpemU9IjEyLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM2YjZiNjYiPisgZmlyc3QgREMgdmFsdWU8L3RleHQ+CjxyZWN0IHg9IjEwMjAiIHk9IjI5NSIgd2lkdGg9IjE0MCIgaGVpZ2h0PSI3MCIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNjZmNmYzgiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9IjEwOTAuMCIgeT0iMzI2LjUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMyMjIyMjIiPkNvbXByZXNzaW9uIHJhdGlvPC90ZXh0Pgo8dGV4dCB4PSIxMDkwLjAiIHk9IjM0NS41IiBmb250LXNpemU9IjEyLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM2YjZiNjYiPmJpdHMgcGVyIHBpeGVsPC90ZXh0Pgo8cGF0aCBkPSJNOTgwLDMzMCBMMTAyMCwzMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlhOWE5MyIgc3Ryb2tlLXdpZHRoPSIxLjUiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHJlY3QgeD0iNDAiIHk9IjUwNSIgd2lkdGg9Ijk0MCIgaGVpZ2h0PSI5MCIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNjZmNmYzgiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSI2IDUiLz4KPHRleHQgeD0iNTEwLjAiIHk9IjU0Ni41IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMjIyMjIyIj5EZWNvZGVyOiB0aGUgc2FtZSBzdGVwcyBpbiByZXZlcnNlPC90ZXh0Pgo8dGV4dCB4PSI1MTAuMCIgeT0iNTY1LjUiIGZvbnQtc2l6ZT0iMTIuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzZiNmI2NiI+SHVmZm1hbiBkZWNvZGUg4oaSIGludmVyc2UgRFBDTSAvIFJMRSDihpIgZGUtcXVhbnRpemUgKMOXIFEpIOKGkiBpbnZlcnNlIERDVCDihpIgcm91bmQsIGNsaXAg4oaSIFJHQjwvdGV4dD4KPHBhdGggZD0iTTg4NSw0MjUgTDg4NSw1MDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlhOWE5MyIgc3Ryb2tlLXdpZHRoPSIxLjUiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHJlY3QgeD0iMTAyMCIgeT0iNTI1IiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjcwIiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2NmY2ZjOCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iMTA5MC4wIiB5PSI1NTYuNSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzIyMjIyMiI+UmVjb25zdHJ1Y3RlZDwvdGV4dD4KPHRleHQgeD0iMTA5MC4wIiB5PSI1NzUuNSIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNmI2YjY2Ij5NU0UsIFBTTlI8L3RleHQ+CjxwYXRoIGQ9Ik05ODAsNTUwIEwxMDIwLDU1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWE5YTkzIiBzdHJva2Utd2lkdGg9IjEuNSIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8dGV4dCB4PSI0MCIgeT0iNjUyIiBmb250LXNpemU9IjEzIiBmaWxsPSIjNmI2YjY2Ij5KUEVHLUwgcGlwZWxpbmUgwrcgbG9zc3kgPSBxdWFudGl6YXRpb24gb25seSDCtyBIdWZmbWFuIGFuZCBSTEUgYXJlIGNoZWNrZWQgd2l0aCBhc3NlcnRzPC90ZXh0Pjwvc3ZnPg==" alt="JPEG-L pipeline" />
+<figcaption aria-hidden="true">JPEG-L pipeline</figcaption>
+</figure>
+<p>In words: the image is converted to Y, Cb and Cr planes, cut into 8×8
+blocks, transformed with the DCT, and quantized (the blue box). The
+quantized values are split into the DC path (DPCM, then category +
+amplitude, then Huffman on the categories) and the AC path (run-length
+coding, then category + amplitude, then Huffman on the
+<code>(run, category)</code> pairs). The decoder runs the same steps in
+reverse.</p>
+<p>The second diagram shows which file and function does what, and who
+calls whom:</p>
+<figure>
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDYwMCIgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjAwIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiI+CjxkZWZzPjxtYXJrZXIgaWQ9ImEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDEgTDksNSBMMCw5IiBmaWxsPSJub25lIiBzdHJva2U9IiM5YTlhOTMiIHN0cm9rZS13aWR0aD0iMS41Ii8+PC9tYXJrZXI+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmZmZmZmYiLz4KPHRleHQgeD0iNDAiIHk9IjQyIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMjIyMjIyIj5Db2RlIG1hcDogdGhyZWUgZmlsZXMsIG9uZSBtYWluIGZ1bmN0aW9uPC90ZXh0Pgo8cmVjdCB4PSI0MCIgeT0iOTAiIHdpZHRoPSIyMzAiIGhlaWdodD0iNzAiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjY2ZjZmM4IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSIxNTUuMCIgeT0iMTIxLjUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMyMjIyMjIiPk1hcnMgcGhvdG88L3RleHQ+Cjx0ZXh0IHg9IjE1NS4wIiB5PSIxNDAuNSIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNmI2YjY2Ij5JU0FFX0xvZ29fU0VJU19Hcm91bmRfMi5QTkc8L3RleHQ+CjxyZWN0IHg9IjQzMCIgeT0iMjE1IiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE0MCIgcng9IjEyIiBmaWxsPSIjZThlZmZhIiBzdHJva2U9IiMzYjcyZDkiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI1NzAuMCIgeT0iMjY0LjUiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMyMjIyMjIiPmpwZWdfbChRKTwvdGV4dD4KPHRleHQgeD0iNTcwLjAiIHk9IjI4My41IiBmb250LXNpemU9IjEyLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM2YjZiNjYiPkpQRUctTC5weTwvdGV4dD4KPHRleHQgeD0iNTcwLjAiIHk9IjMwMC41IiBmb250LXNpemU9IjEyLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM2YjZiNjYiPmNvbXByZXNzIOKGkiBkZWNvbXByZXNzPC90ZXh0Pgo8dGV4dCB4PSI1NzAuMCIgeT0iMzE3LjUiIGZvbnQtc2l6ZT0iMTIuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzZiNmI2NiI+cmV0dXJucyBpbWFnZSwgYml0cywgcmF0aW8sIFBTTlI8L3RleHQ+CjxyZWN0IHg9IjQwIiB5PSIyMTUiIHdpZHRoPSIyODAiIGhlaWdodD0iMTcwIiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2NmY2ZjOCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iMTgwLjAiIHk9IjI2Mi41IiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMjIyMjIyIj5qcGVnX2Z1bmN0aW9ucy5weTwvdGV4dD4KPHRleHQgeD0iMTgwLjAiIHk9IjI4MS41IiBmb250LXNpemU9IjEyLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM2YjZiNjYiPkRDVCwgRENUX2ludjwvdGV4dD4KPHRleHQgeD0iMTgwLjAiIHk9IjI5OC41IiBmb250LXNpemU9IjEyLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM2YjZiNjYiPnF1YW50aXphdGlvbl9tYXRyaXgoUSk8L3RleHQ+Cjx0ZXh0IHg9IjE4MC4wIiB5PSIzMTUuNSIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNmI2YjY2Ij56aWd6YWcsIHppZ3phZ19pbnY8L3RleHQ+Cjx0ZXh0IHg9IjE4MC4wIiB5PSIzMzIuNSIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNmI2YjY2Ij5jYXRlZ29yeSwgYW1wbGl0dWRlPC90ZXh0Pgo8dGV4dCB4PSIxODAuMCIgeT0iMzQ5LjUiIGZvbnQtc2l6ZT0iMTIuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzZiNmI2NiI+UkxFLCBSTEVfaW52PC90ZXh0Pgo8cmVjdCB4PSI4MzAiIHk9IjIxNSIgd2lkdGg9IjI5MCIgaGVpZ2h0PSIxMDAiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjY2ZjZmM4IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSI5NzUuMCIgeT0iMjUzLjAiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMyMjIyMjIiPmh1ZmZtYW5fY29kZShkaWNvKTwvdGV4dD4KPHRleHQgeD0iOTc1LjAiIHk9IjI3Mi4wIiBmb250LXNpemU9IjEyLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM2YjZiNjYiPkpQRUctTC5weTwvdGV4dD4KPHRleHQgeD0iOTc1LjAiIHk9IjI4OS4wIiBmb250LXNpemU9IjEyLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM2YjZiNjYiPmZpbHRlciwgdHJlZSwgY29kZWJvb2ssIGVudHJvcHk8L3RleHQ+CjxyZWN0IHg9IjgzMCIgeT0iMzk1IiB3aWR0aD0iMjkwIiBoZWlnaHQ9IjE1MCIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNjZmNmYzgiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9Ijk3NS4wIiB5PSI0MzIuNSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzIyMjIyMiI+aHVmZm1hbl9mdW5jdGlvbnMucHk8L3RleHQ+Cjx0ZXh0IHg9Ijk3NS4wIiB5PSI0NTEuNSIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNmI2YjY2Ij5kaWN0X2ZyZXFfbnVtYmVycywgXzI8L3RleHQ+Cjx0ZXh0IHg9Ijk3NS4wIiB5PSI0NjguNSIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNmI2YjY2Ij5idWlsZF9odWZmbWFuX3RyZWU8L3RleHQ+Cjx0ZXh0IHg9Ijk3NS4wIiB5PSI0ODUuNSIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNmI2YjY2Ij5nZW5lcmF0ZV9jb2RlLCBfMjwvdGV4dD4KPHRleHQgeD0iOTc1LjAiIHk9IjUwMi41IiBmb250LXNpemU9IjEyLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM2YjZiNjYiPmNvbXByZXNzLCBkZWNvbXByZXNzPC90ZXh0Pgo8dGV4dCB4PSI5NzUuMCIgeT0iNTE5LjUiIGZvbnQtc2l6ZT0iMTIuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzZiNmI2NiI+Y29tcHV0ZUVudHJvcHk8L3RleHQ+CjxyZWN0IHg9IjQzMCIgeT0iNDMwIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjEwMCIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNjZmNmYzgiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9IjU3MC4wIiB5PSI0NjguMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzIyMjIyMiI+U3dlZXAgb3ZlciBRPC90ZXh0Pgo8dGV4dCB4PSI1NzAuMCIgeT0iNDg3LjAiIGZvbnQtc2l6ZT0iMTIuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzZiNmI2NiI+X19tYWluX18gaW4gSlBFRy1MLnB5PC90ZXh0Pgo8dGV4dCB4PSI1NzAuMCIgeT0iNTA0LjAiIGZvbnQtc2l6ZT0iMTIuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzZiNmI2NiI+dGFibGUgKyBmaWd1cmVzIChQTkcpPC90ZXh0Pgo8cGF0aCBkPSJNMjcwLDEyNSBMNTcwLDEyNSBMNTcwLDIxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWE5YTkzIiBzdHJva2Utd2lkdGg9IjEuNSIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8dGV4dCB4PSI0MjAiIHk9IjExNiIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNmI2YjY2Ij5jcm9wICsgWUNiQ3I8L3RleHQ+CjxwYXRoIGQ9Ik00MzAsMjg1IEwzMjAsMjg1IiBmaWxsPSJub25lIiBzdHJva2U9IiM5YTlhOTMiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+Cjx0ZXh0IHg9IjM3NSIgeT0iMjc2IiBmb250LXNpemU9IjEyLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM2YjZiNjYiPmJsb2NrczwvdGV4dD4KPHBhdGggZD0iTTMyMCwzMzAgTDQzMCwzMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlhOWE5MyIgc3Ryb2tlLXdpZHRoPSIxLjUiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHRleHQgeD0iMzc1IiB5PSIzNDciIGZvbnQtc2l6ZT0iMTIuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzZiNmI2NiI+Y29lZmZpY2llbnRzPC90ZXh0Pgo8cGF0aCBkPSJNNzEwLDI2NSBMODMwLDI2NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWE5YTkzIiBzdHJva2Utd2lkdGg9IjEuNSIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8dGV4dCB4PSI3NzAiIHk9IjI1NiIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNmI2YjY2Ij5wcm9iYWJpbGl0aWVzPC90ZXh0Pgo8cGF0aCBkPSJNODMwLDMwMCBMNzEwLDMwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWE5YTkzIiBzdHJva2Utd2lkdGg9IjEuNSIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8dGV4dCB4PSI3NzAiIHk9IjMxOCIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNmI2YjY2Ij5jb2RlYm9vazwvdGV4dD4KPHBhdGggZD0iTTk3NSwzMTUgTDk3NSwzOTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlhOWE5MyIgc3Ryb2tlLXdpZHRoPSIxLjUiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHRleHQgeD0iOTg1IiB5PSIzNjAiIGZvbnQtc2l6ZT0iMTIuNSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjNmI2YjY2Ij51c2VzPC90ZXh0Pgo8cGF0aCBkPSJNNTcwLDM1NSBMNTcwLDQzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWE5YTkzIiBzdHJva2Utd2lkdGg9IjEuNSIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8dGV4dCB4PSI1ODAiIHk9IjM5OCIgZm9udC1zaXplPSIxMi41IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiM2YjZiNjYiPnJlc3VsdHMgZm9yIGVhY2ggUTwvdGV4dD4KPHRleHQgeD0iNDAiIHk9IjU4MiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzZiNmI2NiI+Y29kZSBtYXAgwrcgd2hvIGNhbGxzIHdob20gwrcganBlZ19mdW5jdGlvbnMucHkgYW5kIGh1ZmZtYW5fZnVuY3Rpb25zLnB5IGNvbWUgZnJvbSB0aGUgY291cnNlPC90ZXh0Pjwvc3ZnPg==" alt="Code map" />
+<figcaption aria-hidden="true">Code map</figcaption>
+</figure>
+<p><strong>Lossy vs lossless.</strong> Only the quantization throws
+information away. Everything after it (DPCM, RLE, Huffman) is lossless,
+and the code checks this with <code>assert</code> statements.</p>
+<hr />
+<h2 id="the-theory-step-by-step">4. The theory, step by step</h2>
+<h3 id="rgb-ycbcr">4.1 RGB → YCbCr</h3>
+<p>The image is split into <strong>Y</strong> (brightness) and
+<strong>Cb, Cr</strong> (colour). The eye is much more sensitive to
+brightness than to colour, so colour can be compressed harder. The three
+planes are processed separately with the same tools.</p>
+<h3 id="dct-discrete-cosine-transform">4.2 DCT (discrete cosine
+transform)</h3>
+<p>Each 8×8 block of pixels becomes an 8×8 block of
+<strong>frequencies</strong>. The top-left value is the
+<strong>DC</strong> component (the block’s average brightness); the
+other 63 are <strong>AC</strong> components (finer and finer detail).
+For a smooth block, almost everything except DC is near zero, which is
+what makes it compressible.</p>
+<ul>
+<li>Where it is: defined as <code>DCT</code> and <code>DCT_inv</code> in
+<code>jpeg_functions.py</code>, called inside <code>jpeg_l</code>
+(forward before quantization, inverse after de-quantization).</li>
+<li>It is written with slow nested loops, which is why the script uses
+an 80×80 crop instead of the full image.</li>
+</ul>
+<h3 id="quantization-the-lossy-step">4.3 Quantization (the lossy
+step)</h3>
+<p>Each DCT value is divided by the matching entry of a quantization
+matrix and rounded to an integer. High frequencies get big divisors, so
+they become 0.</p>
+<ul>
+<li><code>quantization_matrix(Q)</code> scales the standard matrix.
+<strong>Q=50</strong> gives the standard matrix. <strong>Higher
+Q</strong> = smaller divisors = better quality, bigger file.
+<strong>Lower Q</strong> = bigger divisors = more distortion, smaller
+file.</li>
+<li>De-quantization multiplies back, but the rounding lost information:
+that is the distortion.</li>
+</ul>
+<h3 id="zigzag">4.4 Zigzag</h3>
+<p>The 8×8 block is read in a zigzag order into a 64-element list, so
+the zeros end up in long runs at the end.</p>
+<h3 id="dc-and-ac-are-treated-differently">4.5 DC and AC are treated
+differently</h3>
+<ul>
+<li><strong>DC</strong>: large numbers that change little between
+neighbouring blocks.</li>
+<li><strong>AC</strong>: small numbers, many zeros.</li>
+</ul>
+<h3 id="dc-path-dpcm">4.6 DC path: DPCM</h3>
+<p>Instead of storing each DC value, store the <strong>difference from
+the previous block</strong>. The code line is:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>image_DC_DPCM <span class="op">=</span> image_DC[<span class="dv">1</span>:N_blocks, i_plane] <span class="op">-</span> image_DC[<span class="dv">0</span>:N_blocks<span class="op">-</span><span class="dv">1</span>, i_plane]</span></code></pre></div>
+<p>Example with 5 blocks (Y plane):
+<code>DC = [74, 73, 72, 75, 77]</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Slice</th>
+<th>Indices</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[1:N_blocks]</code></td>
+<td>1, 2, 3, 4</td>
+<td><code>[73, 72, 75, 77]</code></td>
+</tr>
+<tr>
+<td><code>[0:N_blocks-1]</code></td>
+<td>0, 1, 2, 3</td>
+<td><code>[74, 73, 72, 75]</code></td>
+</tr>
+</tbody>
+</table>
+<p>Subtracting: <code>[-1, -1, 3, 2]</code>.</p>
+<p><strong>Why <code>1:N</code> and <code>0:N-1</code>?</strong> In
+Python the end of a slice is excluded. The two slices are the same list
+shifted by one, so each element is paired with its left neighbour:
+<code>current − previous</code>. Both slices have N−1 elements, so the
+subtraction works.</p>
+<p><strong>Why start at the second value?</strong> A difference needs a
+previous value, and block 0 has none. Block 0 is the starting point and
+is kept apart in <code>image_DC_0</code>. The decoder rebuilds the
+values by adding the differences back:
+<code>rec[i] = rec[i-1] + diff[i-1]</code>.</p>
+<p><strong>What is achieved?</strong> The raw DC values are big (74,
+73…), but the differences are small (−1, −1, 3, 2). Small numbers need
+fewer bits, and Huffman gives them short codes. That is the
+compression.</p>
+<p><strong>Why not include the first value in the difference
+list?</strong> You could (pretend the previous value is 0 and get 74),
+which is how the spec writes it. We keep it separate because one large
+value among ~99 small ones would add a rare category-7 symbol to the
+Huffman table and distort its probabilities. Sent separately, it costs a
+fixed number of bits (<code>FIRST_DC_BITS = 11</code> in the code).</p>
+<h3 id="category-and-amplitude">4.7 Category and amplitude</h3>
+<p>Every integer is described by two things (Table 1 of the spec):</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Category</th>
+<th>Amplitude</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>(none)</td>
+</tr>
+<tr>
+<td>±1</td>
+<td>1</td>
+<td>1 bit</td>
+</tr>
+<tr>
+<td>±2, ±3</td>
+<td>2</td>
+<td>2 bits</td>
+</tr>
+<tr>
+<td>±4 … ±7</td>
+<td>3</td>
+<td>3 bits</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>category</strong> is the number of bits the value needs.
+The <strong>amplitude</strong> says which value inside the category it
+is. Only the category goes through Huffman; the amplitude bits are sent
+as they are.</p>
+<h3 id="ac-path-rle">4.8 AC path: RLE</h3>
+<p>Run-length encoding replaces runs of zeros. A stream such as
+<code>[1, -2, 0, 0, 0, 2, ...]</code> becomes pairs
+<code>(run of zeros before it, value)</code>,
+e.g. <code>(0, 1), (0, -2), (3, 2)</code>. Runs are capped at 15. Each
+value is then replaced by its category, giving
+<code>(run, category)</code> pairs, and Huffman is applied to these
+<strong>pairs</strong> (a 2-D code). The first entry of the list is a
+dummy <code>[0, 0]</code> that <code>RLE</code> always adds; it is
+encoded like any other pair.</p>
+<h3 id="huffman-coding">4.9 Huffman coding</h3>
+<p>Frequent symbols get short bit strings, rare ones get long ones.
+Steps:</p>
+<ol type="1">
+<li>Count how often each symbol occurs and turn counts into
+probabilities.</li>
+<li>Repeatedly merge the two least likely nodes into one, building a
+binary tree.</li>
+<li>Read each symbol’s code off the tree (left = 0, right = 1).</li>
+</ol>
+<p>Properties (from the course textbook): - The code is a <strong>prefix
+code</strong>, so a bit stream can be decoded without ambiguity. - The
+average length L is between the source <strong>entropy</strong> H and
+H+1: <strong>H ≤ L ≤ H+1</strong>. Entropy is the theoretical minimum
+bits per symbol (Shannon).</p>
+<hr />
+<h2 id="huffman_codedico-two_dfalse-walkthrough">5.
+<code>huffman_code(dico, two_d=False)</code> — walkthrough</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> huffman_code(dico, two_d<span class="op">=</span><span class="va">False</span>):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    dico <span class="op">=</span> {k: p <span class="cf">for</span> k, p <span class="kw">in</span> dico.items() <span class="cf">if</span> p <span class="op">&gt;</span> <span class="dv">0</span>}</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    tree <span class="op">=</span> hj.build_huffman_tree(dico)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    codebook <span class="op">=</span> hj.generate_code_2(tree) <span class="cf">if</span> two_d <span class="cf">else</span> hj.generate_code(tree)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(dico) <span class="op">==</span> <span class="dv">1</span>:</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        codebook <span class="op">=</span> {k: <span class="st">&#39;0&#39;</span> <span class="cf">for</span> k <span class="kw">in</span> dico}</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [codebook, hj.build_decoding_dict(codebook), hj.computeEntropy(dico)]</span></code></pre></div>
+<p><strong>Input.</strong> <code>dico</code> is a dictionary
+<code>{symbol: probability}</code>, produced by
+<code>dict_freq_numbers</code> (single numbers, for DC) or
+<code>dict_freq_numbers_2</code> (pairs, for AC). It contains an entry
+for every symbol in the alphabet, including those that never occur
+(probability 0.0).</p>
+<p><strong>Step by step:</strong></p>
+<ol type="1">
+<li><strong>Filter out zero probabilities.</strong> Unused symbols would
+still be given a codeword, which wastes bits and inflates the average
+length. This is also why, for the Cb and Cr planes, categories 4–7 are
+“missing”: they never occurred in the data, so they have probability 0
+and are dropped. (Y has bigger jumps between blocks, so it uses
+them.)</li>
+<li><strong>Build the tree</strong> with
+<code>build_huffman_tree</code>: repeatedly merge the two least likely
+nodes until one root remains.</li>
+<li><strong>Generate the codebook.</strong> <code>generate_code</code>
+walks the tree, adding <code>0</code> for a left branch and
+<code>1</code> for a right branch, and returns
+<code>{symbol: &quot;bits&quot;}</code>. For AC the symbols are
+<code>(run, category)</code> tuples, so <code>generate_code_2</code> is
+used (its leaf test handles tuples).</li>
+<li><strong>Single-symbol guard.</strong> If only one symbol ever
+occurs, the tree is a single leaf and its code would be the empty
+string, which cannot be decoded. We give it the code <code>&#39;0&#39;</code>.
+This happens at very low Q, where whole planes quantize to
+constants.</li>
+<li><strong>Return three things:</strong>
+<ul>
+<li><code>codebook</code>: used to compress (symbol → bits).</li>
+<li>the <strong>decoding dictionary</strong> (bits → symbol), built by
+reversing the codebook: used to decompress.</li>
+<li>the <strong>entropy</strong> H of the source, used to judge the
+code: H ≤ L ≤ H+1.</li>
+</ul></li>
+</ol>
+<hr />
+<h2 id="jpeg_lq-verbosetrue-walkthrough">6.
+<code>jpeg_l(Q, verbose=True)</code> — walkthrough</h2>
+<p>The function runs the whole pipeline for one value of Q and returns
+the reconstructed image plus the measurements. It uses the module-level
+crop <code>image_trunc</code> (the YCbCr crop
+<code>[644:724, 624:704]</code>, which contains the logo) and the RGB
+reference crop <code>image_orig_crop_rgb</code>.</p>
+<h3 id="setup">6.1 Setup</h3>
+<ul>
+<li>Build <code>Q_matrix</code> for this Q.</li>
+<li>Compute the number of 8×8 blocks (<code>N_blocks</code>; 80×80 gives
+100).</li>
+<li>Allocate arrays: <code>image_DC</code> (one value per block per
+plane), <code>image_AC</code> (63 values per block per plane), their
+reconstructed twins, and result arrays (<code>bits_total</code>,
+<code>bits_per_pixel</code>, entropy/length statistics).</li>
+</ul>
+<h3 id="for-each-plane-y-cb-cr-compression">6.2 For each plane (Y, Cb,
+Cr): compression</h3>
+<p><strong>a. Per 8×8 block</strong> 1. Take the block from the plane.
+2. <code>fc.DCT</code> → frequencies. 3. Divide by <code>Q_matrix</code>
+and round → integers (<strong>lossy</strong>). 4. <code>fc.zigzag</code>
+→ list of 64 values. 5. Store the first value in
+<code>image_DC[block]</code> and the remaining 63 in
+<code>image_AC[block*63 : (block+1)*63]</code>.</p>
+<p><strong>b. DC components</strong> 1. DPCM (the shifted-slice
+subtraction from section 4.6). 2. Convert the differences to categories
+and amplitudes. 3. Count category frequencies over the alphabet 0..16,
+then call <code>huffman_code</code>. 4. <code>hj.compress</code> gives
+the bit string <code>bits_DC</code>; <code>hj.decompress</code> turns it
+back into categories; an <code>assert</code> confirms the round trip is
+exact.</p>
+<p><strong>c. AC components</strong> 1. <code>fc.RLE</code> over the
+whole plane’s AC stream gives <code>(run, category)</code> pairs and a
+dictionary of amplitudes. 2. Count pair frequencies, then call
+<code>huffman_code(..., two_d=True)</code>. 3.
+<code>hj.compress_2</code> → <code>bits_AC</code>;
+<code>hj.decompress</code> → tuples, converted back to lists;
+<code>assert</code> confirms the round trip.</p>
+<p><strong>d. Counting bits</strong> Per plane, the compressed size
+is:</p>
+<pre><code>FIRST_DC_BITS                (first DC value, sent raw)
++ len(bits_DC)               (Huffman-coded DC categories)
++ sum of DC categories       (DC amplitude bits: category i costs i bits)
++ len(bits_AC)               (Huffman-coded AC pairs)
++ sum of AC categories       (AC amplitude bits)</code></pre>
+<p>Amplitude bits are counted from the category, not from the stored
+strings, because category 0 costs zero bits. Then
+<code>bits_per_pixel = total / (rows × cols)</code>.</p>
+<p><strong>e. Huffman performance.</strong> For DC and AC we store the
+average code length L (<code>len(bits)/number of symbols</code>) and the
+entropy H. They must satisfy H ≤ L ≤ H+1; the run confirms this for
+every plane and every Q.</p>
+<h3 id="decompression-still-inside-the-plane-loop">6.3 Decompression
+(still inside the plane loop)</h3>
+<ol type="1">
+<li>Convert decoded DC categories plus amplitudes back to differences,
+then rebuild the DC values by cumulative addition
+(<code>rec[i] = rec[i-1] + diff[i-1]</code>).</li>
+<li><code>fc.RLE_inv</code> rebuilds the AC stream.</li>
+<li>For each block: put DC and AC back together (64 values), inverse
+zigzag, multiply by <code>Q_matrix</code> (de-quantize),
+<code>fc.DCT_inv</code>, then <strong>round and clip to 0–255</strong>
+and store in the plane.</li>
+</ol>
+<h3 id="after-the-three-planes">6.4 After the three planes</h3>
+<ul>
+<li>Assemble the YCbCr image and convert back to RGB.</li>
+<li><strong>MSE and PSNR</strong> against the original RGB crop measure
+the distortion.</li>
+<li><strong>Compression ratio</strong> = original bits
+(<code>8 × 3 × rows × cols</code>) ÷ total compressed bits of the three
+planes.</li>
+<li>If <code>verbose</code>, print the per-plane table; always return a
+dictionary with the image, bits, ratio, PSNR and statistics.</li>
+</ul>
+<h3 id="the-sweep-if-__name__-__main__">6.5 The sweep
+(<code>if __name__ == &quot;__main__&quot;:</code>)</h3>
+<p>Runs <code>jpeg_l</code> for Q = 5, 10, 20 … 90, prints a table, and
+saves comparison figures (<code>q_sweep.png</code>,
+<code>rate_distortion.png</code>, <code>ratio_vs_Q.png</code>).</p>
+<hr />
+<h2 id="bugs-found-in-the-starting-code-and-fixed">7. Bugs found in the
+starting code (and fixed)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Effect</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AC indexing off by one: stored <code>zz[1:63]</code> at
+<code>block*63+1 : (block+1)*63</code></td>
+<td>The last AC coefficient was dropped and one slot per block left
+empty</td>
+<td>Store <code>zz[1:64]</code> at <code>block*63 : (block+1)*63</code>,
+same on decode</td>
+</tr>
+<tr>
+<td>Inverse DCT cast to <code>uint8</code> without clipping</td>
+<td>Values outside 0–255 wrapped around, giving pixel errors up to 245
+at Q=50</td>
+<td><code>np.clip(np.round(...), 0, 255)</code></td>
+</tr>
+<tr>
+<td><code>computeEntropy</code> divided by <code>log(2)</code> after
+already using <code>log2</code></td>
+<td>Wrong entropy</td>
+<td>Removed the extra division</td>
+</tr>
+<tr>
+<td>Unused symbols (probability 0) got codewords</td>
+<td>Inflated average length</td>
+<td>Filter them out</td>
+</tr>
+<tr>
+<td>Single-symbol source gave an empty code</td>
+<td>Decoding failed at low Q</td>
+<td>Give it the code <code>&#39;0&#39;</code></td>
+</tr>
+</tbody>
+</table>
+<p>Check that the pipeline is right: at Q=100 the quantization matrix is
+all ones, and the error (MSE 2.98) was almost identical to the colour
+conversion alone (2.79), so the DCT, Huffman and RLE chain is
+essentially lossless.</p>
+<hr />
+<h2 id="results">8. Results</h2>
+<table>
+<thead>
+<tr>
+<th>Q</th>
+<th>Compression ratio</th>
+<th>PSNR (dB)</th>
+<th>Logo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5, 10</td>
+<td>50, 34</td>
+<td>23, 26</td>
+<td>Destroyed (blocks, colour shifts)</td>
+</tr>
+<tr>
+<td>15–20</td>
+<td>~22</td>
+<td>28</td>
+<td>Bird and text smeared and blocky</td>
+</tr>
+<tr>
+<td><strong>30</strong></td>
+<td>17.2</td>
+<td>29.6</td>
+<td>Bird and “ISAE” recognisable</td>
+</tr>
+<tr>
+<td><strong>40</strong></td>
+<td>14.5</td>
+<td>30.6</td>
+<td>Cleaner, closest to the original</td>
+</tr>
+<tr>
+<td>50</td>
+<td>12.6</td>
+<td>31.2</td>
+<td>Little extra gain</td>
+</tr>
+<tr>
+<td>90</td>
+<td>5.2</td>
+<td>37.5</td>
+<td>Almost identical</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommended Q: about 30–40</strong>, giving a ratio of
+roughly 14–17:1. The ratio falls steeply at low Q and flattens at high
+Q; Q=30–40 sits just past the bend. The choice is a visual judgement
+(PSNR rises smoothly and does not tell you when the logo becomes
+readable).</p>
+<p>Huffman performance: average length L satisfies H ≤ L ≤ H+1 in every
+plane at every Q we printed, e.g. at Q=50 the Y plane’s DC has L = 2.75
+and H = 2.70.</p>
+<hr />
+<h2 id="questions-that-came-up-and-short-answers">9. Questions that came
+up (and short answers)</h2>
+<ul>
+<li><strong>What is <code>dico</code>?</strong> A dictionary
+<code>{symbol: probability}</code> built by
+<code>dict_freq_numbers</code>. Values sum to 1; it is the source’s
+probability mass function.</li>
+<li><strong>Why are categories 4–7 missing for Cb and Cr?</strong> They
+never occurred (probability 0) and were filtered out. Colour changes
+less than brightness between blocks.</li>
+<li><strong>Why is the DC for Y so spread out?</strong> Brightness
+varies more between neighbouring blocks, so Y’s DC differences use more
+categories and cost more bits.</li>
+<li><strong>Why does the AC part need the <code>_2</code>
+functions?</strong> The AC symbols are <code>(run, category)</code>
+pairs, not single numbers. The 1-D functions would count none and divide
+by zero.</li>
+<li><strong>Why does the assert compare lists after
+<code>list(pair)</code>?</strong> <code>decompress</code> returns
+tuples; the original data is lists, and <code>(0, 3) != [0, 3]</code> in
+Python.</li>
+<li><strong>Why are bit counts built from categories?</strong> Category
+= number of amplitude bits; category 0 costs zero bits.</li>
+</ul>
+<hr />
+<h2 id="limitations-be-honest-about-these-in-the-presentation">10.
+Limitations (be honest about these in the presentation)</h2>
+<ul>
+<li>The compressed size <strong>excludes the Huffman tables and any file
+header</strong>, so the true ratio is somewhat lower.</li>
+<li>It is based on an <strong>80×80 crop</strong>: only ~99 DC
+differences per plane, so the probabilities are noisy.</li>
+<li>Q is judged <strong>visually</strong> on one small logo.</li>
+<li>The DCT is implemented with slow loops, which is why the crop is
+small.</li>
+</ul>
+</body>
+</html>

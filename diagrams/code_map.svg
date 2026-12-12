@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#9a9a93" stroke-width="1.5"/></marker></defs>
+<rect width="1200" height="600" fill="#ffffff"/>
+<text x="40" y="42" font-size="20" font-weight="600" fill="#222222">Code map: three files, one main function</text>
+<rect x="40" y="90" width="230" height="70" rx="12" fill="#ffffff" stroke="#cfcfc8" stroke-width="1.5"/>
+<text x="155.0" y="121.5" font-size="15" font-weight="600" text-anchor="middle" fill="#222222">Mars photo</text>
+<text x="155.0" y="140.5" font-size="12.5" text-anchor="middle" fill="#6b6b66">ISAE_Logo_SEIS_Ground_2.PNG</text>
+<rect x="430" y="215" width="280" height="140" rx="12" fill="#e8effa" stroke="#3b72d9" stroke-width="2"/>
+<text x="570.0" y="264.5" font-size="15" font-weight="600" text-anchor="middle" fill="#222222">jpeg_l(Q)</text>
+<text x="570.0" y="283.5" font-size="12.5" text-anchor="middle" fill="#6b6b66">JPEG-L.py</text>
+<text x="570.0" y="300.5" font-size="12.5" text-anchor="middle" fill="#6b6b66">compress → decompress</text>
+<text x="570.0" y="317.5" font-size="12.5" text-anchor="middle" fill="#6b6b66">returns image, bits, ratio, PSNR</text>
+<rect x="40" y="215" width="280" height="170" rx="12" fill="#ffffff" stroke="#cfcfc8" stroke-width="1.5"/>
+<text x="180.0" y="262.5" font-size="15" font-weight="600" text-anchor="middle" fill="#222222">jpeg_functions.py</text>
+<text x="180.0" y="281.5" font-size="12.5" text-anchor="middle" fill="#6b6b66">DCT, DCT_inv</text>
+<text x="180.0" y="298.5" font-size="12.5" text-anchor="middle" fill="#6b6b66">quantization_matrix(Q)</text>
+<text x="180.0" y="315.5" font-size="12.5" text-anchor="middle" fill="#6b6b66">zigzag, zigzag_inv</text>
+<text x="180.0" y="332.5" font-size="12.5" text-anchor="middle" fill="#6b6b66">category, amplitude</text>
+<text x="180.0" y="349.5" font-size="12.5" text-anchor="middle" fill="#6b6b66">RLE, RLE_inv</text>
+<rect x="830" y="215" width="290" height="100" rx="12" fill="#ffffff" stroke="#cfcfc8" stroke-width="1.5"/>
+<text x="975.0" y="253.0" font-size="15" font-weight="600" text-anchor="middle" fill="#222222">huffman_code(dico)</text>
+<text x="975.0" y="272.0" font-size="12.5" text-anchor="middle" fill="#6b6b66">JPEG-L.py</text>
+<text x="975.0" y="289.0" font-size="12.5" text-anchor="middle" fill="#6b6b66">filter, tree, codebook, entropy</text>
+<rect x="830" y="395" width="290" height="150" rx="12" fill="#ffffff" stroke="#cfcfc8" stroke-width="1.5"/>
+<text x="975.0" y="432.5" font-size="15" font-weight="600" text-anchor="middle" fill="#222222">huffman_functions.py</text>
+<text x="975.0" y="451.5" font-size="12.5" text-anchor="middle" fill="#6b6b66">dict_freq_numbers, _2</text>
+<text x="975.0" y="468.5" font-size="12.5" text-anchor="middle" fill="#6b6b66">build_huffman_tree</text>
+<text x="975.0" y="485.5" font-size="12.5" text-anchor="middle" fill="#6b6b66">generate_code, _2</text>
+<text x="975.0" y="502.5" font-size="12.5" text-anchor="middle" fill="#6b6b66">compress, decompress</text>
+<text x="975.0" y="519.5" font-size="12.5" text-anchor="middle" fill="#6b6b66">computeEntropy</text>
+<rect x="430" y="430" width="280" height="100" rx="12" fill="#ffffff" stroke="#cfcfc8" stroke-width="1.5"/>
+<text x="570.0" y="468.0" font-size="15" font-weight="600" text-anchor="middle" fill="#222222">Sweep over Q</text>
+<text x="570.0" y="487.0" font-size="12.5" text-anchor="middle" fill="#6b6b66">__main__ in JPEG-L.py</text>
+<text x="570.0" y="504.0" font-size="12.5" text-anchor="middle" fill="#6b6b66">table + figures (PNG)</text>
+<path d="M270,125 L570,125 L570,215" fill="none" stroke="#9a9a93" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="420" y="116" font-size="12.5" text-anchor="middle" fill="#6b6b66">crop + YCbCr</text>
+<path d="M430,285 L320,285" fill="none" stroke="#9a9a93" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="375" y="276" font-size="12.5" text-anchor="middle" fill="#6b6b66">blocks</text>
+<path d="M320,330 L430,330" fill="none" stroke="#9a9a93" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="375" y="347" font-size="12.5" text-anchor="middle" fill="#6b6b66">coefficients</text>
+<path d="M710,265 L830,265" fill="none" stroke="#9a9a93" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="770" y="256" font-size="12.5" text-anchor="middle" fill="#6b6b66">probabilities</text>
+<path d="M830,300 L710,300" fill="none" stroke="#9a9a93" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="770" y="318" font-size="12.5" text-anchor="middle" fill="#6b6b66">codebook</text>
+<path d="M975,315 L975,395" fill="none" stroke="#9a9a93" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="985" y="360" font-size="12.5" text-anchor="start" fill="#6b6b66">uses</text>
+<path d="M570,355 L570,430" fill="none" stroke="#9a9a93" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="580" y="398" font-size="12.5" text-anchor="start" fill="#6b6b66">results for each Q</text>
+<text x="40" y="582" font-size="13" fill="#6b6b66">code map · who calls whom · jpeg_functions.py and huffman_functions.py come from the course</text></svg>
